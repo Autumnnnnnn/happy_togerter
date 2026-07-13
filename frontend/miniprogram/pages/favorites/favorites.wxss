@@ -1,0 +1,259 @@
+.page-container {
+  min-height: 100vh;
+  background-color: #FFF1F2;
+}
+
+.status-bar {
+  height: 44px;
+}
+
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 88rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+  padding-top: 44px;
+  z-index: 100;
+  box-shadow: 0 2rpx 12rpx rgba(157, 23, 77, 0.08);
+}
+
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23271C19' stroke-width='2'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #271C19;
+}
+
+.nav-placeholder {
+  width: 64rpx;
+}
+
+.content-area {
+  margin-top: 132rpx;
+  height: calc(100vh - 132rpx);
+}
+
+.loading-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 64rpx;
+  height: 64rpx;
+  border: 6rpx solid #F3E8F0;
+  border-top-color: #9D174D;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-area text {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin-top: 24rpx;
+}
+
+.empty-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 32rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background: #FFE4E6;
+  border-radius: 50%;
+  margin-bottom: 32rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #271C19;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #9CA3AF;
+  margin-bottom: 48rpx;
+}
+
+.empty-btn {
+  width: 280rpx;
+  height: 80rpx;
+  background: linear-gradient(135deg, #E879A9, #9D174D);
+  color: #fff;
+  border-radius: 9999rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.activity-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin: 0 32rpx 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(157, 23, 77, 0.08);
+  border: 1rpx solid #FFE4E6;
+}
+
+.card-image {
+  position: relative;
+  height: 280rpx;
+}
+
+.card-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.card-tag {
+  position: absolute;
+  top: 24rpx;
+  left: 24rpx;
+  background: rgba(157, 23, 77, 0.85);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 9999rpx;
+}
+
+.card-status {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 9999rpx;
+}
+
+.card-status.open {
+  background: rgba(16, 185, 129, 0.85);
+  color: #fff;
+}
+
+.card-status.completed {
+  background: rgba(156, 163, 175, 0.85);
+  color: #fff;
+}
+
+.card-status.closed {
+  background: rgba(239, 68, 68, 0.85);
+  color: #fff;
+}
+
+.card-content {
+  padding: 28rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #271C19;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.card-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.info-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+}
+
+.time-icon {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.location-icon {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+.truncate {
+  max-width: 300rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.people-info {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.card-price {
+  font-size: 28rpx;
+}
+
+.price-value {
+  font-weight: 600;
+  color: #9D174D;
+}
+
+.price-free {
+  color: #10B981;
+}
+
+.card-actions {
+  margin-top: 20rpx;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  height: 64rpx;
+  padding: 0 32rpx;
+  border-radius: 9999rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  border: none;
+}
+
+.cancel-btn {
+  background: #F3E8F0;
+  color: #9D174D;
+}
+
+.bottom-space {
+  height: 60rpx;
+}

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Put, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, ParseIntPipe, Put, Query, UseGuards } from '@nestjs/common';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
 import { UsersService } from './users.service';
@@ -11,6 +11,19 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   async me(@CurrentUser('userId') userId: string) {
     return this.usersService.findById(userId);
+  }
+
+  @Get('activities')
+  @UseGuards(JwtAuthGuard)
+  async getActivities(@CurrentUser('userId') userId: string) {
+    const [created, joined] = await Promise.all([
+      this.usersService.getCreatedActivities(userId, 1, 100),
+      this.usersService.getJoinedActivities(userId, 1, 100),
+    ]);
+    return {
+      created: created.activities,
+      joined: joined.joins.map((j) => j.activity),
+    };
   }
 
   @Put('me')
@@ -26,8 +39,8 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   async getCreatedActivities(
     @CurrentUser('userId') userId: string,
-    @Query('page') page = 1,
-    @Query('limit') limit = 20,
+    @Query('page', ParseIntPipe) page = 1,
+    @Query('limit', ParseIntPipe) limit = 20,
   ) {
     return this.usersService.getCreatedActivities(userId, page, limit);
   }
@@ -36,8 +49,8 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   async getJoinedActivities(
     @CurrentUser('userId') userId: string,
-    @Query('page') page = 1,
-    @Query('limit') limit = 20,
+    @Query('page', ParseIntPipe) page = 1,
+    @Query('limit', ParseIntPipe) limit = 20,
   ) {
     return this.usersService.getJoinedActivities(userId, page, limit);
   }

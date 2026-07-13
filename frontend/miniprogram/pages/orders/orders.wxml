@@ -24,15 +24,15 @@
     <view wx:for="{{orders}}" wx:key="id" class="order-card">
       <view class="order-header">
         <text class="order-id">订单号：{{item.id}}</text>
-        <text class="order-status" style="color: {{getStatusColor(item.status)}}">{{getStatusText(item.status)}}</text>
+        <text class="order-status" style="color: {{item.statusColor}}">{{item.statusText}}</text>
       </view>
       
       <view class="order-content" bindtap="goDetail" data-id="{{item.id}}">
-        <image src="{{item.activity && item.activity.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity&image_size=square'}}" class="order-image" mode="aspectFill" />
+        <image src="{{item.activityCover}}" class="order-image" mode="aspectFill" />
         <view class="order-info">
-          <text class="order-title">{{item.activity && item.activity.title}}</text>
-          <text class="order-time">{{formatTime(item.activity && item.activity.startTime)}}</text>
-          <text class="order-address">{{item.activity && item.activity.address}}</text>
+          <text class="order-title">{{item.activityTitle}}</text>
+          <text class="order-time">{{item.activityTime}}</text>
+          <text class="order-address">{{item.activityAddress}}</text>
         </view>
         <view class="order-price">
           <text class="price-label">金额</text>
@@ -41,7 +41,7 @@
       </view>
 
       <view class="order-footer">
-        <text class="participant-info">参与人：{{item.participant && item.participant.nickname}}</text>
+        <text class="participant-info">参与人：{{item.participantName}}</text>
         <view class="order-actions">
           <button wx:if="{{item.status === 'pending'}}" class="action-btn secondary" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
           <button wx:if="{{item.status === 'pending'}}" class="action-btn primary" bindtap="payOrder" data-id="{{item.id}}">去支付</button>

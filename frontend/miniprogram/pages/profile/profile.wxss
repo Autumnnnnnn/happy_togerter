@@ -9,7 +9,7 @@
 
 .header-section {
   position: relative;
-  padding-bottom: 40rpx;
+  padding-bottom: 60rpx;
 }
 
 .header-bg {

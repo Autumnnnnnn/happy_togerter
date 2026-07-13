@@ -17,6 +17,7 @@
    - [audit_logs 表](#audit_logs-表)
    - [reports 表](#reports-表)
    - [notifications 表](#notifications-表)
+   - [favorites 表](#favorites-表)
 3. [枚举类型](#3-枚举类型)
 4. [索引说明](#4-索引说明)
 5. [表关系图](#5-表关系图)
@@ -190,6 +191,11 @@
 | `currentPeople` | Int | NOT NULL | 0 | 当前人数 |
 | `prepayAmount` | Decimal | NOT NULL | 0 | 预付款金额 |
 | `refundRule` | String | NULLABLE | - | 退款规则 |
+| `cancelHoursBefore` | Int | NOT NULL | 2 | 活动开始前可取消小时数（0表示不可取消） |
+| `rules` | String | NULLABLE | - | 活动规则文档 |
+| `disclaimer` | String | NULLABLE | - | 免责声明 |
+| `notes` | String | NULLABLE | - | 注意事项 |
+| `cover` | String | NULLABLE | - | 封面图片URL |
 | `status` | ActivityStatus | NOT NULL | OPEN | 活动状态 |
 | `tags` | String[] | NOT NULL | - | 标签数组 |
 | `merchantId` | String | NULLABLE | - | 商家 ID（预留） |
@@ -416,6 +422,31 @@
 
 ---
 
+### favorites 表
+
+**表名**：`favorites`
+
+**说明**：收藏表，记录用户收藏活动的关系。
+
+| 字段名 | 类型 | 约束 | 默认值 | 说明 |
+|--------|------|------|--------|------|
+| `id` | String (CUID) | PRIMARY KEY | auto | 收藏唯一标识 |
+| `userId` | String | NOT NULL | - | 用户 ID |
+| `activityId` | String | NOT NULL | - | 活动 ID |
+| `createdAt` | DateTime | NOT NULL | now() | 创建时间 |
+
+**唯一约束**：
+- `(userId, activityId)` - 同一用户不能重复收藏同一活动
+
+**索引**：
+- `idx_favorites_userId` - userId 索引
+
+**关联**：
+- `userId` → `users.id` (ON DELETE CASCADE)
+- `activityId` → `activities.id` (ON DELETE CASCADE)
+
+---
+
 ## 3. 枚举类型
 
 ### UserRole（用户角色）
@@ -533,6 +564,7 @@
 | `idx_audit_logs_createdAt` | audit_logs | createdAt | 普通索引 | 日志时间排序 |
 | `idx_reports_activityId_status` | reports | activityId, status | 复合索引 | 举报列表 |
 | `idx_notifications_userId_isRead` | notifications | userId, isRead | 复合索引 | 用户通知列表 |
+| `idx_favorites_userId` | favorites | userId | 普通索引 | 用户收藏列表查询 |
 
 ### 索引使用建议
 
@@ -561,6 +593,7 @@
 │         ├─ 1:N ──→ notifications (userId)                                  │
 │         ├─ 1:N ──→ reports (reporterId)                                    │
 │         ├─ 1:N ──→ audit_logs (userId)                                     │
+│         ├─ 1:N ──→ favorites (userId)                                      │
 │         └─ 1:N ──→ invite_records (inviterId)                              │
 └─────────────────────────────────────────────────────────────────────────────┘
 
@@ -572,7 +605,8 @@
 │         │                                                                    │
 │         ├─ 1:N ──→ activity_joins (activityId)                             │
 │         ├─ 1:N ──→ orders (activityId)                                     │
-│         └─ 1:N ──→ reports (activityId)                                    │
+│         ├─ 1:N ──→ reports (activityId)                                    │
+│         └─ 1:N ──→ favorites (activityId)                                  │
 └─────────────────────────────────────────────────────────────────────────────┘
 
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -605,7 +639,18 @@
 
 ---
 
-**文档版本**：v1.0.0  
+## 6. 文档更新记录
+
+| 版本 | 更新日期 | 更新人 | 更新内容 | 更新原因 |
+|------|----------|--------|----------|----------|
+| v1.0.2 | 2026-07-14 | AI 助手 | 新增文档更新记录表 | 规范文档维护流程 |
+| v1.0.1 | 2026-07-13 | AI 助手 | 新增 favorites 表、activities 表新增字段（cancelHoursBefore、rules、disclaimer、notes、cover） | 新增收藏功能和活动扩展字段 |
+| v1.0.0 | 2026-07-13 | AI 助手 | 初始版本，包含所有核心表结构 | 项目初始化 |
+
+---
+
+**文档版本**：v1.0.2  
 **创建日期**：2026-07-13  
+**最后更新日期**：2026-07-14  
 **数据模型来源**：`backend/prisma/schema.prisma`  
 **维护规则**：数据库结构变更后必须同步更新本文档

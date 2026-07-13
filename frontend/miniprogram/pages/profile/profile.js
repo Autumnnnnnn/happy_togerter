@@ -18,7 +18,7 @@ Page({
   },
 
   loadUserData() {
-    get('/users/profile')
+    get('/users/me')
       .then((data) => {
         this.setData({ user: data });
       })
@@ -46,11 +46,11 @@ Page({
   },
 
   goMyActivities() {
-    wx.showToast({ title: '我的发布功能开发中', icon: 'none' });
+    wx.navigateTo({ url: '/pages/my-activities/my-activities?tab=created' });
   },
 
   goJoinedActivities() {
-    wx.showToast({ title: '我参与的功能开发中', icon: 'none' });
+    wx.navigateTo({ url: '/pages/my-activities/my-activities?tab=joined' });
   },
 
   goOrders() {
@@ -62,7 +62,7 @@ Page({
   },
 
   goFavorites() {
-    wx.showToast({ title: '收藏功能开发中', icon: 'none' });
+    wx.navigateTo({ url: '/pages/favorites/favorites' });
   },
 
   goHistory() {

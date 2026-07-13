@@ -1,4 +1,4 @@
-import { post } from '../../utils/api';
+import { post, uploadFile } from '../../utils/api';
 
 Page({
   data: {
@@ -15,13 +15,23 @@ Page({
     address: '',
     date: '',
     time: '',
-    maxPeople: '',
-    prepayAmount: '',
+    maxPeople: '6',
+    prepayAmount: '0',
     description: '',
     cover: '',
     lat: null,
     lng: null,
     loading: false,
+    cancelOptions: [
+      { value: 0, label: '不可取消' },
+      { value: 2, label: '活动开始前2小时' },
+      { value: 6, label: '活动开始前6小时' },
+      { value: 24, label: '活动开始前1天' },
+    ],
+    cancelIndex: 1,
+    rules: '',
+    disclaimer: '',
+    notes: '',
   },
 
   onLoad() {
@@ -74,6 +84,22 @@ Page({
     this.setData({ description: e.detail.value });
   },
 
+  onCancelChange(e) {
+    this.setData({ cancelIndex: e.detail.value });
+  },
+
+  onRulesInput(e) {
+    this.setData({ rules: e.detail.value });
+  },
+
+  onDisclaimerInput(e) {
+    this.setData({ disclaimer: e.detail.value });
+  },
+
+  onNotesInput(e) {
+    this.setData({ notes: e.detail.value });
+  },
+
   pickLocation() {
     wx.chooseLocation({
       success: (res) => {
@@ -112,29 +138,68 @@ Page({
     this.setData({ cover: '' });
   },
 
-  onSubmit() {
-    const { title, address, date, time, maxPeople, prepayAmount, description, lat, lng, selectedType } = this.data;
+  async onSubmit() {
+    const { title, address, date, time, maxPeople, prepayAmount, description, lat, lng, selectedType, cancelOptions, cancelIndex, rules, disclaimer, notes, cover } = this.data;
     
-    if (!title || !address || !date || !time || !maxPeople || !lat || !lng) {
-      wx.showToast({ title: '请填写完整信息', icon: 'none' });
+    if (!title.trim()) {
+      wx.showToast({ title: '请输入活动标题', icon: 'none' });
+      return;
+    }
+    if (!address.trim()) {
+      wx.showToast({ title: '请输入活动地点', icon: 'none' });
+      return;
+    }
+    if (!date) {
+      wx.showToast({ title: '请选择活动日期', icon: 'none' });
+      return;
+    }
+    if (!time) {
+      wx.showToast({ title: '请选择活动时间', icon: 'none' });
+      return;
+    }
+    if (!maxPeople || parseInt(maxPeople) < 1) {
+      wx.showToast({ title: '人数上限至少为1人', icon: 'none' });
+      return;
+    }
+    if (!lat || !lng) {
+      wx.showToast({ title: '请选择活动位置', icon: 'none' });
       return;
     }
 
     const typeName = this.data.types.find((t) => t.id === selectedType)?.name || selectedType;
     const startTime = `${date}T${time}:00.000Z`;
+    const cancelHoursBefore = cancelOptions[cancelIndex].value;
 
     this.setData({ loading: true });
+
+    let coverUrl = '';
+    if (cover && cover.startsWith('http://tmp')) {
+      try {
+        const uploadRes = await uploadFile('/uploads/image', cover);
+        coverUrl = uploadRes.url;
+      } catch (err) {
+        wx.showToast({ title: '图片上传失败', icon: 'none' });
+        this.setData({ loading: false });
+        return;
+      }
+    }
+
     post('/activities', {
       type: selectedType,
-      title,
-      description: description || '',
+      title: title.trim(),
+      description: description.trim() || '',
       startTime,
-      address,
+      address: address.trim(),
       latitude: lat,
       longitude: lng,
       maxPeople: parseInt(maxPeople, 10),
       prepayAmount: parseFloat(prepayAmount) || 0,
+      cancelHoursBefore,
+      rules: rules.trim() || '',
+      disclaimer: disclaimer.trim() || '',
+      notes: notes.trim() || '',
       tags: [typeName],
+      cover: coverUrl,
     })
       .then(() => {
         wx.showToast({ title: '发布成功', icon: 'success' });

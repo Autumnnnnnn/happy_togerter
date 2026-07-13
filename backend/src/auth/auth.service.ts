@@ -169,49 +169,56 @@ export class AuthService {
     const appid = this.config.getOrThrow<string>('WECHAT_MINI_APPID');
     const secret = this.config.getOrThrow<string>('WECHAT_MINI_SECRET');
 
-    const url = `https://api.weixin.qq.com/sns/jscode2session?appid=${appid}&secret=${secret}&js_code=${dto.code}&grant_type=authorization_code`;
-    const { data } = await firstValueFrom(this.http.get<Code2SessionResponse>(url));
+    try {
+      const url = `https://api.weixin.qq.com/sns/jscode2session?appid=${appid}&secret=${secret}&js_code=${dto.code}&grant_type=authorization_code`;
+      const { data } = await firstValueFrom(this.http.get<Code2SessionResponse>(url));
 
-    if (data.errcode) {
-      throw new BadRequestException(`微信登录失败：${data.errmsg}`);
-    }
-    if (!data.openid) {
-      throw new BadRequestException('微信登录未返回 openid');
-    }
-
-    let user = await this.prisma.user.findUnique({ where: { openid: data.openid } });
-    let isNew = false;
-
-    if (!user) {
-      isNew = true;
-      const createData: Prisma.UserCreateInput = {
-        openid: data.openid,
-        unionid: data.unionid,
-        mpSessionKey: data.session_key,
-        role: UserRole.USER,
-      };
-
-      if (dto.inviteCode) {
-        await this.applyInviteCode(createData, dto.inviteCode);
+      if (data.errcode) {
+        throw new BadRequestException(`微信登录失败：${data.errmsg}`);
+      }
+      if (!data.openid) {
+        throw new BadRequestException('微信登录未返回 openid');
       }
 
-      user = await this.prisma.user.create({ data: createData });
-      await this.prisma.profile.create({
-        data: { userId: user.id, nickname: `微信用户${user.id.slice(-6)}` },
-      });
+      let user = await this.prisma.user.findUnique({ where: { openid: data.openid } });
+      let isNew = false;
 
-      if (dto.inviteCode) {
-        await this.recordInviteUsage(dto.inviteCode, user.id);
+      if (!user) {
+        isNew = true;
+        const createData: Prisma.UserCreateInput = {
+          openid: data.openid,
+          unionid: data.unionid,
+          mpSessionKey: data.session_key,
+          role: UserRole.USER,
+        };
+
+        if (dto.inviteCode) {
+          await this.applyInviteCode(createData, dto.inviteCode);
+        }
+
+        user = await this.prisma.user.create({ data: createData });
+        await this.prisma.profile.create({
+          data: { userId: user.id, nickname: `微信用户${user.id.slice(-6)}` },
+        });
+
+        if (dto.inviteCode) {
+          await this.recordInviteUsage(dto.inviteCode, user.id);
+        }
+      } else {
+        await this.prisma.user.update({
+          where: { id: user.id },
+          data: { mpSessionKey: data.session_key, lastLoginAt: new Date() },
+        });
       }
-    } else {
-      await this.prisma.user.update({
-        where: { id: user.id },
-        data: { mpSessionKey: data.session_key, lastLoginAt: new Date() },
-      });
-    }
 
-    const tokens = await this.generateTokens(user.id, user.role);
-    return { user: this.sanitizeUser(user), tokens, isNew };
+      const tokens = await this.generateTokens(user.id, user.role);
+      return { user: this.sanitizeUser(user), tokens, isNew };
+    } catch (e) {
+      if (e instanceof BadRequestException) {
+        throw e;
+      }
+      throw new BadRequestException('微信登录失败，请稍后重试');
+    }
   }
 
   async guestLogin(): Promise<{ user: any; tokens: TokenPair }> {

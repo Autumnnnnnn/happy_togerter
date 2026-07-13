@@ -5,7 +5,9 @@
     "pages/create/create",
     "pages/detail/detail",
     "pages/profile/profile",
-    "pages/orders/orders"
+    "pages/orders/orders",
+    "pages/my-activities/my-activities",
+    "pages/favorites/favorites"
   ],
   "window": {
     "backgroundTextStyle": "light",

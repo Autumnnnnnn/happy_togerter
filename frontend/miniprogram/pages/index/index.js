@@ -1,4 +1,4 @@
-import { get } from '../../utils/api';
+import { get, getFullUrl } from '../../utils/api';
 import { clearTokens } from '../../utils/auth';
 
 Page({
@@ -105,8 +105,18 @@ Page({
     get('/activities/nearby', params)
       .then((data) => {
         const activities = reset ? data : [...this.data.activities, ...data];
+        const processedActivities = activities.map((item) => ({
+          ...item,
+          cover: item.cover ? getFullUrl(item.cover) : 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=square',
+          participants: item.joins ? item.joins.map((j) => ({
+            id: j.userId,
+            nickname: j.user?.profile?.nickname || '用户',
+            avatarColor: `#${Math.floor(Math.random()*16777215).toString(16)}`,
+            joinedAt: j.createdAt,
+          })) : [],
+        }));
         this.setData({
-          activities,
+          activities: processedActivities,
           loading: false,
           page: page + 1,
           hasMore: data.length >= 10,

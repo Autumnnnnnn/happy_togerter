@@ -16,6 +16,8 @@
 | **HTTP 客户端** | Axios | 1.x | 用于微信 API 请求 |
 | **密码加密** | bcrypt | 6.x | 用户密码安全存储 |
 | **校验** | class-validator | 0.15.x | DTO 数据校验 |
+| **文件上传** | multer | 1.x | 文件上传处理 |
+| **静态文件服务** | @nestjs/serve-static | 4.x | 静态资源访问 |
 
 ## 项目结构
 
@@ -50,6 +52,10 @@ src/
 │   ├── wallets.controller.ts      # 流水查询控制器
 │   ├── wallets.service.ts
 │   └── wallets.module.ts
+├── uploads/              # 文件上传模块
+│   ├── uploads.controller.ts      # 文件上传接口
+│   ├── uploads.service.ts         # 文件处理服务
+│   └── uploads.module.ts          # 模块定义
 ├── common/               # 公共组件
 │   ├── decorators/       # 自定义装饰器
 │   │   ├── current-user.decorator.ts
@@ -64,10 +70,14 @@ src/
 ├── redis/                # Redis 缓存服务
 │   ├── redis.service.ts
 │   └── redis.module.ts
-├── app.module.ts         # 根模块
+├── app.module.ts         # 根模块（含静态文件服务配置）
 ├── app.controller.ts     # 根控制器
 └── main.ts               # 应用入口
 ```
+
+### 上传文件存储
+
+上传的文件存储在 `backend/uploads/` 目录下，通过 `ServeStaticModule` 提供静态文件访问，访问路径为 `/uploads/filename.ext`。
 
 ## API 接口
 
@@ -90,6 +100,8 @@ src/
 | GET | `/users/me` | 获取当前用户信息 |
 | PUT | `/users/me` | 更新用户资料 |
 | GET | `/users/activities` | 获取用户发布/参与的活动 |
+| GET | `/users/me/activities/created` | 获取用户发布的活动列表 |
+| GET | `/users/me/activities/joined` | 获取用户参与的活动列表 |
 
 ### 活动接口
 | 方法 | 路径 | 描述 |
@@ -100,6 +112,11 @@ src/
 | PUT | `/activities/:id` | 更新活动 |
 | DELETE | `/activities/:id` | 删除活动 |
 | GET | `/activities/nearby` | 附近活动查询 |
+| POST | `/activities/:id/join` | 报名活动 |
+| POST | `/activities/:id/leave` | 取消报名 |
+| POST | `/activities/:id/favorite` | 收藏/取消收藏活动 |
+| GET | `/activities/:id/is-favorited` | 查询是否收藏 |
+| GET | `/activities/favorites` | 获取收藏列表 |
 
 ### 订单接口
 | 方法 | 路径 | 描述 |
@@ -116,6 +133,16 @@ src/
 |------|------|------|
 | GET | `/wallets/balance` | 获取钱包余额 |
 | GET | `/wallets/transactions` | 获取流水记录 |
+
+### 文件上传接口
+| 方法 | 路径 | 描述 |
+|------|------|------|
+| POST | `/uploads/image` | 上传图片（支持 jpg、jpeg、png、gif，最大 10MB） |
+
+**图片上传说明**：
+- 请求方式：`multipart/form-data`，文件字段名：`file`
+- 返回数据：`{ success: true, url: '/uploads/xxx.jpg', filename: 'xxx.jpg' }`
+- 访问地址：`http://localhost:3000/uploads/xxx.jpg`
 
 ## 启动方式
 
@@ -176,6 +203,22 @@ docker compose up -d
 - **WalletTransaction**：钱包流水
 
 ## 版本更新记录
+
+### v1.0.2（2026-07-14）
+- ✅ 文件上传模块（uploads）：图片上传接口、文件存储服务
+- ✅ ServeStaticModule 静态文件服务配置（NestJS 11.x 兼容）
+- ✅ 图片文件类型验证（jpg、jpeg、png、gif）
+- ✅ 文件大小限制（最大 10MB）
+- ✅ 随机文件名生成（32位十六进制）
+- ✅ 新增依赖：multer、@nestjs/serve-static
+
+### v1.0.1（2026-07-13）
+- ✅ 活动取消功能（时间限制检查、订单自动退款）
+- ✅ 收藏功能（收藏/取消收藏、收藏列表查询）
+- ✅ 用户发布/参与活动列表接口
+- ✅ Activity 表新增字段：cancelHoursBefore、rules、disclaimer、notes、cover
+- ✅ 新增 Favorite 收藏表
+- ✅ CreateActivityDto 添加新字段验证
 
 ### v1.0.0（2026-07-13）
 - ✅ NestJS 11.x 项目初始化

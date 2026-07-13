@@ -31,6 +31,7 @@ model User {
   activities    Activity[]
   joins         ActivityJoin[]
   orders        Order[]
+  favorites     Favorite[]
   wallet        Wallet?
   walletTransactions WalletTransaction[]
   auditLogs     AuditLog[]
@@ -105,6 +106,11 @@ model Activity {
   currentPeople Int         @default(0)
   prepayAmount Decimal      @default(0)
   refundRule   String?
+  cancelHoursBefore Int      @default(2)
+  rules        String?
+  disclaimer   String?
+  notes        String?
+  cover        String?
   status       ActivityStatus @default(OPEN)
   tags         String[]
   merchantId   String?
@@ -118,6 +124,7 @@ model Activity {
   joins   ActivityJoin[]
   orders  Order[]
   reports Report[]
+  favorites Favorite[]
 
   @@index([status, createdAt])
   @@index([location])
@@ -247,6 +254,20 @@ model Report {
 
   @@index([activityId, status])
   @@map("reports")
+}
+
+model Favorite {
+  id         String   @id @default(cuid())
+  userId     String
+  activityId String
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, activityId])
+  @@index([userId])
+  @@map("favorites")
 }
 
 model Notification {

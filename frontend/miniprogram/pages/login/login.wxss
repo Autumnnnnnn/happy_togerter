@@ -3,6 +3,9 @@
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 100%);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 .status-bar {
@@ -26,15 +29,18 @@
 
 .main-content {
   flex: 1;
+  height: calc(100vh - 88px);
   padding: 0 40rpx;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .brand-area {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 80rpx;
-  padding-bottom: 40rpx;
+  padding-top: 40rpx;
+  padding-bottom: 32rpx;
 }
 
 .brand-logo {
@@ -62,6 +68,8 @@
   border-radius: 20rpx;
   padding: 48rpx;
   box-shadow: 0 4rpx 32rpx rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .tab-switch {
@@ -93,6 +101,8 @@
   border: 1rpx solid #F3E8F0;
   padding: 0 24rpx;
   margin-bottom: 24rpx;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .form-icon {
@@ -145,8 +155,16 @@
   font-weight: 600;
   border-radius: 9999rpx;
   border: none;
-  margin-top: 24rpx;
-  margin-bottom: 40rpx;
+  padding: 0;
+  margin: 24rpx 0 40rpx 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-btn::after {
+  border: none;
 }
 
 .divider {
@@ -179,6 +197,13 @@
   font-weight: 500;
   border-radius: 9999rpx;
   border: 1rpx solid #F3E8F0;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.wechat-btn::after {
+  border: none;
 }
 
 .wechat-icon {
@@ -236,6 +261,7 @@
   background: #fff;
   border-radius: 20rpx;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .modal-header {
@@ -274,6 +300,13 @@
   border-radius: 9999rpx;
   font-size: 28rpx;
   font-weight: 500;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.modal-btn::after {
+  border: none;
 }
 
 .modal-btn.cancel-btn {

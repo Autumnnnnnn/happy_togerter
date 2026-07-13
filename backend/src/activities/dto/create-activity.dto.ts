@@ -47,6 +47,27 @@ export class CreateActivityDto {
   refundRule?: string;
 
   @IsOptional()
+  @IsNumber()
+  @Min(0)
+  cancelHoursBefore?: number;
+
+  @IsOptional()
+  @IsString()
+  rules?: string;
+
+  @IsOptional()
+  @IsString()
+  disclaimer?: string;
+
+  @IsOptional()
+  @IsString()
+  notes?: string;
+
+  @IsOptional()
+  @IsString()
+  cover?: string;
+
+  @IsOptional()
   @IsArray()
   @IsString({ each: true })
   tags?: string[];

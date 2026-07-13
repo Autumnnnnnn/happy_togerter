@@ -74,7 +74,31 @@
         
         <view class="form-item">
           <view class="form-label">活动描述</view>
-          <textarea class="form-textarea" placeholder="描述一下活动内容和注意事项..." value="{{description}}" bindinput="onDescriptionInput" />
+          <textarea class="form-textarea" placeholder="描述一下活动内容..." value="{{description}}" bindinput="onDescriptionInput" />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">可取消时间</view>
+          <view class="cancel-picker">
+            <picker mode="selector" range="{{cancelOptions}}" range-key="label" value="{{cancelIndex}}" bindchange="onCancelChange">
+              <view class="form-input picker-input">{{cancelOptions[cancelIndex].label}}</view>
+            </picker>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">活动规则</view>
+          <textarea class="form-textarea" placeholder="请输入活动规则，例如：准时到场、文明参与等..." value="{{rules}}" bindinput="onRulesInput" />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">免责声明</view>
+          <textarea class="form-textarea" placeholder="请输入免责声明..." value="{{disclaimer}}" bindinput="onDisclaimerInput" />
+        </view>
+
+        <view class="form-item">
+          <view class="form-label">注意事项</view>
+          <textarea class="form-textarea" placeholder="请输入注意事项..." value="{{notes}}" bindinput="onNotesInput" />
         </view>
       </view>
     </view>

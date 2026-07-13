@@ -1,0 +1,60 @@
+<view class="page-container">
+  <view class="status-bar"></view>
+  
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack"></view>
+    <text class="nav-title">我的收藏</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <scroll-view class="content-area" scroll-y bindscrolltolower="onLoadMore">
+    <view wx:if="{{loading}}" class="loading-area">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:if="{{!loading && favorites.length === 0}}" class="empty-area">
+      <view class="empty-icon"></view>
+      <text class="empty-title">暂无收藏</text>
+      <text class="empty-desc">去首页收藏心仪的活动吧</text>
+      <button class="empty-btn" bindtap="goIndex">去逛逛</button>
+    </view>
+
+    <view wx:for="{{favorites}}" wx:key="activity.id" class="activity-card" bindtap="goDetail" data-id="{{activity.id}}">
+      <view class="card-image">
+        <image src="{{activity.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=square'}}" mode="aspectFill" />
+        <view class="card-tag">{{activity.type}}</view>
+        <view class="card-status {{activity.statusClass}}">
+          {{activity.statusText}}
+        </view>
+      </view>
+      <view class="card-content">
+        <text class="card-title">{{activity.title}}</text>
+        <view class="card-info">
+          <view class="info-item">
+            <view class="info-icon time-icon"></view>
+            <text>{{activity.formattedStartTime}}</text>
+          </view>
+          <view class="info-item">
+            <view class="info-icon location-icon"></view>
+            <text class="truncate">{{activity.address}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="people-info">
+            <text>{{activity.currentPeople}}/{{activity.maxPeople}}人</text>
+          </view>
+          <view class="card-price">
+            <text wx:if="{{activity.prepayAmount > 0}}" class="price-value">¥{{activity.prepayAmount}}</text>
+            <text wx:else class="price-free">免费</text>
+          </view>
+        </view>
+        <view class="card-actions">
+          <button class="action-btn cancel-btn" bindtap="removeFavorite" data-id="{{activity.id}}">取消收藏</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

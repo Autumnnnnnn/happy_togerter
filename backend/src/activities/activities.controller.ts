@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { ActivitiesService } from './activities.service';
 import { CreateActivityDto } from './dto/create-activity.dto';
 import { NearbyActivitiesDto } from './dto/nearby-activities.dto';
@@ -20,8 +20,8 @@ export class ActivitiesController {
   async findAll(
     @Query('type') type?: string,
     @Query('status') status?: string,
-    @Query('page') page = 1,
-    @Query('limit') limit = 20,
+    @Query('page', ParseIntPipe) page = 1,
+    @Query('limit', ParseIntPipe) limit = 20,
   ) {
     return this.activitiesService.findAll(type, status, page, limit);
   }
@@ -29,6 +29,16 @@ export class ActivitiesController {
   @Get('nearby')
   async nearby(@Query() dto: NearbyActivitiesDto) {
     return this.activitiesService.findNearby(dto);
+  }
+
+  @Get('favorites')
+  @UseGuards(JwtAuthGuard)
+  async getFavorites(
+    @CurrentUser('userId') userId: string,
+    @Query('page', ParseIntPipe) page = 1,
+    @Query('limit', ParseIntPipe) limit = 20,
+  ) {
+    return this.activitiesService.getFavorites(userId, page, limit);
   }
 
   @Get(':id')
@@ -39,8 +49,8 @@ export class ActivitiesController {
   @Get(':id/participants')
   async getParticipants(
     @Param('id') id: string,
-    @Query('page') page = 1,
-    @Query('limit') limit = 20,
+    @Query('page', ParseIntPipe) page = 1,
+    @Query('limit', ParseIntPipe) limit = 20,
   ) {
     return this.activitiesService.getParticipants(id, page, limit);
   }
@@ -72,4 +82,17 @@ export class ActivitiesController {
   async leave(@CurrentUser('userId') userId: string, @Param('id') activityId: string) {
     return this.activitiesService.leave(userId, activityId);
   }
+
+  @Post(':id/favorite')
+  @UseGuards(JwtAuthGuard)
+  async favorite(@CurrentUser('userId') userId: string, @Param('id') activityId: string) {
+    return this.activitiesService.favorite(userId, activityId);
+  }
+
+  @Get(':id/is-favorited')
+  @UseGuards(JwtAuthGuard)
+  async isFavorited(@CurrentUser('userId') userId: string, @Param('id') activityId: string) {
+    return this.activitiesService.isFavorited(userId, activityId);
+  }
+
 }

@@ -38,3 +38,35 @@ export function get(url, data) {
 export function post(url, data) {
   return request({ url, method: 'POST', data });
 }
+
+export function uploadFile(url, filePath, name = 'file') {
+  return new Promise((resolve, reject) => {
+    wx.uploadFile({
+      url: `${getBaseUrl()}${url}`,
+      filePath,
+      name,
+      header: {
+        ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),
+      },
+      success: (res) => {
+        const data = JSON.parse(res.data);
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          resolve(data);
+        } else {
+          reject(new Error(data?.message || `上传失败 ${res.statusCode}`));
+        }
+      },
+      fail: reject,
+    });
+  });
+}
+
+export function getFullUrl(path) {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
+  const baseUrl = getBaseUrl();
+  const serverUrl = baseUrl.replace('/api', '');
+  return `${serverUrl}${path}`;
+}
