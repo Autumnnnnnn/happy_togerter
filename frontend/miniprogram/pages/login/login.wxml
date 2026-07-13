@@ -1,0 +1,93 @@
+<view class="page-container">
+  <view class="status-bar"></view>
+  
+  <view class="nav-bar">
+    <view class="nav-title">登录</view>
+  </view>
+
+  <scroll-view class="main-content" scroll-y>
+    <view class="brand-area">
+      <view class="brand-logo"></view>
+      <text class="brand-name">开心约搭子</text>
+      <text class="brand-slogan">找到志同道合的搭子</text>
+    </view>
+
+    <view class="login-card">
+      <view class="tab-switch">
+        <text class="tab-item {{loginTab === 'phone' ? 'active' : ''}}" bindtap="switchTab" data-tab="phone">手机号登录</text>
+        <text class="tab-item {{loginTab === 'email' ? 'active' : ''}}" bindtap="switchTab" data-tab="email">邮箱登录</text>
+      </view>
+
+      <view wx:if="{{loginTab === 'phone'}}">
+        <view class="form-item">
+          <view class="form-icon phone-icon"></view>
+          <input class="form-input" placeholder="请输入手机号" maxlength="11" value="{{phone}}" bindinput="onPhoneInput" />
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入验证码" maxlength="6" value="{{code}}" bindinput="onCodeInput" />
+          <text class="send-code-btn {{canSendCode ? '' : 'disabled'}}" bindtap="sendCode">{{sendBtnText}}</text>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="邀请码（选填）" value="{{inviteCode}}" bindinput="onInviteCodeInput" />
+        </view>
+      </view>
+
+      <view wx:if="{{loginTab === 'email'}}">
+        <view class="form-item">
+          <view class="form-icon email-icon"></view>
+          <input class="form-input" placeholder="请输入邮箱地址" value="{{email}}" bindinput="onEmailInput" />
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入密码" type="password" value="{{password}}" bindinput="onPasswordInput" />
+        </view>
+        <view class="forget-password" bindtap="showResetPassword">忘记密码？</view>
+      </view>
+
+      <button class="login-btn" loading="{{loading}}" bindtap="onLogin">登录</button>
+
+      <view class="divider">
+        <view class="divider-line"></view>
+        <text class="divider-text">其他登录方式</text>
+        <view class="divider-line"></view>
+      </view>
+
+      <button class="wechat-btn" bindtap="onWechatLogin">
+        <view class="wechat-icon"></view>
+        <text>微信一键登录</text>
+      </button>
+
+      <view class="guest-area">
+        <text class="guest-btn" bindtap="onGuestLogin">游客模式体验</text>
+      </view>
+    </view>
+
+    <view class="footer">
+      <text>登录即代表同意《用户协议》和《隐私政策》</text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{showResetModal}}" class="modal-mask" bindtap="hideResetPassword">
+    <view class="modal-content" catchtap>
+      <view class="modal-header">
+        <text class="modal-title">忘记密码</text>
+        <text class="modal-close" bindtap="hideResetPassword">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入邮箱地址" value="{{resetEmail}}" bindinput="onResetEmailInput" />
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入验证码" maxlength="6" value="{{resetCode}}" bindinput="onResetCodeInput" />
+          <text class="send-code-btn {{canSendResetCode ? '' : 'disabled'}}" bindtap="sendResetCode">{{resetSendBtnText}}</text>
+        </view>
+        <view class="form-item">
+          <input class="form-input" placeholder="请输入新密码" type="password" value="{{resetPassword}}" bindinput="onResetPasswordInput" />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideResetPassword">取消</button>
+        <button class="modal-btn confirm-btn" loading="{{resetLoading}}" bindtap="onResetPassword">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

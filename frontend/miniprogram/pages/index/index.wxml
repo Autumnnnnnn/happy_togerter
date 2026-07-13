@@ -1,0 +1,89 @@
+<view class="page-container">
+  <view class="status-bar"></view>
+  
+  <view class="header">
+    <view class="location-bar" bindtap="pickLocation">
+      <view class="location-icon"></view>
+      <text class="location-text">{{locationText}}</text>
+      <view class="location-arrow"></view>
+    </view>
+    
+    <view class="search-bar" bindtap="onSearch">
+      <view class="search-icon"></view>
+      <text class="search-placeholder">搜索活动或搭子</text>
+      <view class="search-filter" bindtap="showFilter">
+        <view class="filter-icon"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="category-scroll hide-scrollbar">
+    <scroll-view scroll-x class="category-list">
+      <view wx:for="{{categories}}" wx:key="id" 
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="selectCategory" data-id="{{item.id}}">
+        <view class="category-icon" style="background-color: {{item.color}}"></view>
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view class="content-area" scroll-y bindscrolltolower="onLoadMore">
+    <view class="section-header">
+      <text class="section-title">附近活动</text>
+      <text class="section-more">查看全部</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-area">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:for="{{activities}}" wx:key="id" class="activity-card" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="card-image">
+        <image src="{{item.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=square'}}" mode="aspectFill" />
+        <view class="card-tag">{{item.type}}</view>
+      </view>
+      <view class="card-content">
+        <text class="card-title">{{item.title}}</text>
+        <view class="card-info">
+          <view class="info-item">
+            <view class="info-icon time-icon"></view>
+            <text>{{item.startTime}}</text>
+          </view>
+          <view class="info-item">
+            <view class="info-icon location-icon"></view>
+            <text class="truncate">{{item.address}}</text>
+          </view>
+        </view>
+        <view class="card-footer">
+          <view class="people-info">
+            <view class="people-avatars">
+              <view wx:for="{{item.participants || []}}" wx:key="id" class="avatar-item" style="background-color: {{item.avatarColor}}"></view>
+              <view wx:if="{{item.participants && item.participants.length > 3}}" class="avatar-more">+{{item.participants.length - 3}}</view>
+            </view>
+            <text>{{item.currentPeople}}/{{item.maxPeople}}人</text>
+          </view>
+          <view class="card-price">
+            <text wx:if="{{item.prepayAmount > 0}}" class="price-value">¥{{item.prepayAmount}}</text>
+            <text wx:else class="price-free">免费</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && activities.length === 0}}" class="empty-area">
+      <view class="empty-icon"></view>
+      <text class="empty-title">附近暂无活动</text>
+      <text class="empty-desc">快来发布一个，找到志同道合的搭子</text>
+      <button class="empty-btn" bindtap="goCreate">发布活动</button>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="fab-button" bindtap="goCreate">
+    <view class="fab-icon"></view>
+    <text>发布</text>
+  </view>
+</view>

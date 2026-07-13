@@ -1,0 +1,311 @@
+.page-container {
+  min-height: 100vh;
+  background: #FFF1F2;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  height: 44px;
+}
+
+.nav-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  background: #fff;
+}
+
+.nav-back {
+  width: 48rpx;
+  height: 48rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23271C19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18l-6-6 6-6'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #271C19;
+}
+
+.nav-placeholder {
+  width: 48rpx;
+}
+
+.content-area {
+  flex: 1;
+  padding: 24rpx;
+}
+
+.section-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 16rpx;
+}
+
+.type-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.info-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.image-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #271C19;
+}
+
+.type-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+
+.type-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(33.33% - 16rpx);
+}
+
+.type-circle {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-bottom: 12rpx;
+  transition: transform 0.2s;
+}
+
+.type-item.active .type-circle {
+  transform: scale(1.1);
+}
+
+.type-item text {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+
+.type-item.active text {
+  color: #9D174D;
+  font-weight: 600;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: flex;
+  gap: 24rpx;
+}
+
+.form-item.half {
+  flex: 1;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  height: 80rpx;
+  padding: 0 20rpx;
+  background: #FFF1F2;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #271C19;
+}
+
+.form-input::placeholder {
+  color: #9CA3AF;
+}
+
+.location-picker {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  background: #FFF1F2;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+}
+
+.location-input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  padding: 0;
+}
+
+.location-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.picker-input {
+  color: #9CA3AF;
+}
+
+.price-input-wrap {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  background: #FFF1F2;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+}
+
+.price-symbol {
+  font-size: 28rpx;
+  color: #9D174D;
+  font-weight: 600;
+  margin-right: 8rpx;
+}
+
+.price-input {
+  flex: 1;
+  height: 100%;
+  background: transparent;
+  padding: 0;
+}
+
+.form-textarea {
+  min-height: 160rpx;
+  padding: 20rpx;
+  background: #FFF1F2;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #271C19;
+}
+
+.form-textarea::placeholder {
+  color: #9CA3AF;
+}
+
+.image-upload {
+  display: flex;
+  gap: 24rpx;
+}
+
+.upload-btn {
+  width: 160rpx;
+  height: 160rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #FFF1F2;
+  border-radius: 12rpx;
+  border: 2rpx dashed #E879A9;
+}
+
+.upload-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-bottom: 8rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E879A9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.upload-btn text {
+  font-size: 22rpx;
+  color: #E879A9;
+}
+
+.upload-preview {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.upload-preview image {
+  width: 100%;
+  height: 100%;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -4rpx;
+  right: -4rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #9D174D;
+  border-radius: 50%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+  background-size: 16rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.bottom-space {
+  height: 140rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.submit-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #E879A9, #9D174D);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 9999rpx;
+  border: none;
+}

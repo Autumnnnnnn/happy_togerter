@@ -1,0 +1,86 @@
+<view class="page-container">
+  <view class="status-bar"></view>
+  
+  <view class="header-section">
+    <view class="header-bg"></view>
+    <view class="user-card">
+      <view class="user-avatar"></view>
+      <view class="user-info">
+        <text class="user-name">{{user.nickname || '开心用户'}}</text>
+        <text class="user-id">ID: {{user.id || '888888'}}</text>
+      </view>
+      <view class="user-level">Lv.{{user.level || 1}}</view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item" bindtap="goMyActivities">
+        <text class="stat-value">{{stats.createdCount}}</text>
+        <text class="stat-label">发布</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="goJoinedActivities">
+        <text class="stat-value">{{stats.joinedCount}}</text>
+        <text class="stat-label">参与</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="goWallet">
+        <text class="stat-value">¥{{wallet.balance || '0.00'}}</text>
+        <text class="stat-label">钱包</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <view class="menu-section">
+      <view class="menu-card">
+        <view class="menu-item" bindtap="goMyActivities">
+          <view class="menu-icon activities-icon"></view>
+          <text class="menu-text">我的发布</text>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goJoinedActivities">
+          <view class="menu-icon joined-icon"></view>
+          <text class="menu-text">我参与的</text>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goOrders">
+          <view class="menu-icon orders-icon"></view>
+          <text class="menu-text">订单管理</text>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goWallet">
+          <view class="menu-icon wallet-icon"></view>
+          <text class="menu-text">钱包余额</text>
+          <view class="menu-arrow"></view>
+        </view>
+      </view>
+
+      <view class="menu-card">
+        <view class="menu-item" bindtap="goFavorites">
+          <view class="menu-icon fav-icon"></view>
+          <text class="menu-text">我的收藏</text>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goHistory">
+          <view class="menu-icon history-icon"></view>
+          <text class="menu-text">浏览历史</text>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goSettings">
+          <view class="menu-icon settings-icon"></view>
+          <text class="menu-text">设置</text>
+          <view class="menu-arrow"></view>
+        </view>
+        <view class="menu-item" bindtap="goHelp">
+          <view class="menu-icon help-icon"></view>
+          <text class="menu-text">帮助与反馈</text>
+          <view class="menu-arrow"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="logout-card">
+      <button class="logout-btn" bindtap="logout">退出登录</button>
+    </view>
+  </view>
+</view>

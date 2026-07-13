@@ -1,0 +1,62 @@
+<view class="page-container">
+  <view class="status-bar"></view>
+  
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack"></view>
+    <text class="nav-title">我的订单</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <view class="tab-bar">
+    <view wx:for="{{tabs}}" wx:key="id" 
+      class="tab-item {{currentTab === item.id ? 'active' : ''}}"
+      bindtap="switchTab" data-id="{{item.id}}">
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="content-area" scroll-y>
+    <view wx:if="{{loading}}" class="loading-area">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <view wx:for="{{orders}}" wx:key="id" class="order-card">
+      <view class="order-header">
+        <text class="order-id">订单号：{{item.id}}</text>
+        <text class="order-status" style="color: {{getStatusColor(item.status)}}">{{getStatusText(item.status)}}</text>
+      </view>
+      
+      <view class="order-content" bindtap="goDetail" data-id="{{item.id}}">
+        <image src="{{item.activity && item.activity.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity&image_size=square'}}" class="order-image" mode="aspectFill" />
+        <view class="order-info">
+          <text class="order-title">{{item.activity && item.activity.title}}</text>
+          <text class="order-time">{{formatTime(item.activity && item.activity.startTime)}}</text>
+          <text class="order-address">{{item.activity && item.activity.address}}</text>
+        </view>
+        <view class="order-price">
+          <text class="price-label">金额</text>
+          <text class="price-value">¥{{item.amount}}</text>
+        </view>
+      </view>
+
+      <view class="order-footer">
+        <text class="participant-info">参与人：{{item.participant && item.participant.nickname}}</text>
+        <view class="order-actions">
+          <button wx:if="{{item.status === 'pending'}}" class="action-btn secondary" bindtap="cancelOrder" data-id="{{item.id}}">取消订单</button>
+          <button wx:if="{{item.status === 'pending'}}" class="action-btn primary" bindtap="payOrder" data-id="{{item.id}}">去支付</button>
+          <button wx:if="{{item.status === 'completed'}}" class="action-btn primary" bindtap="leaveReview" data-id="{{item.id}}">评价</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && orders.length === 0}}" class="empty-area">
+      <view class="empty-icon"></view>
+      <text class="empty-title">暂无订单</text>
+      <text class="empty-desc">快去发现有趣的活动吧</text>
+      <button class="empty-btn" bindtap="goIndex">去逛逛</button>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+</view>

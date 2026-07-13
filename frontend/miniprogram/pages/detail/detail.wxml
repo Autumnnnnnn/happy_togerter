@@ -1,0 +1,112 @@
+<view class="page-container">
+  <view class="status-bar"></view>
+  
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack"></view>
+    <view class="nav-placeholder"></view>
+    <view class="nav-share" bindtap="onShare"></view>
+  </view>
+
+  <scroll-view class="content-area" scroll-y>
+    <view class="cover-section">
+      <image src="{{activity.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=landscape_16_9'}}" mode="aspectFill" />
+      <view class="cover-overlay">
+        <view class="activity-tag">{{activity.type}}</view>
+        <view class="activity-price">
+          <text wx:if="{{activity.prepayAmount > 0}}" class="price-value">¥{{activity.prepayAmount}}</text>
+          <text wx:else class="price-free">免费</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <text class="activity-title">{{activity.title}}</text>
+      
+      <view class="activity-meta">
+        <view class="meta-item">
+          <view class="meta-icon time-icon"></view>
+          <text>{{formatTime(activity.startTime)}}</text>
+        </view>
+        <view class="meta-item">
+          <view class="meta-icon location-icon"></view>
+          <text>{{activity.address}}</text>
+        </view>
+        <view class="meta-item">
+          <view class="meta-icon people-icon"></view>
+          <text>{{activity.currentPeople}}/{{activity.maxPeople}}人</text>
+        </view>
+      </view>
+
+      <view class="host-info">
+        <view class="host-avatar"></view>
+        <view class="host-content">
+          <text class="host-name">{{activity.host && activity.host.nickname || '活动发起人'}}</text>
+          <text class="host-level">Lv.{{activity.host && activity.host.level || 1}}</text>
+        </view>
+        <button class="host-btn" bindtap="goHostProfile">关注</button>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon desc-icon"></view>
+        <text class="section-title">活动详情</text>
+      </view>
+      <text class="description-text">{{activity.description || '暂无详细描述'}}</text>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon people-icon"></view>
+        <text class="section-title">参与成员</text>
+      </view>
+      <view class="participants-list">
+        <view wx:for="{{activity.participants || []}}" wx:key="id" class="participant-item">
+          <view class="participant-avatar" style="background-color: {{item.avatarColor}}"></view>
+          <text class="participant-name">{{item.nickname}}</text>
+          <text class="participant-time">{{item.joinedAt}}</text>
+        </view>
+        <view wx:if="{{!activity.participants || activity.participants.length === 0}}" class="empty-participants">
+          <text>暂无参与者，快来加入吧</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-header">
+        <view class="section-icon rules-icon"></view>
+        <text class="section-title">活动规则</text>
+      </view>
+      <view class="rules-list">
+        <view class="rule-item">
+          <view class="rule-num">1</view>
+          <text>活动开始前2小时可免费取消</text>
+        </view>
+        <view class="rule-item">
+          <view class="rule-num">2</view>
+          <text>迟到超过15分钟将被视为自动放弃</text>
+        </view>
+        <view class="rule-item">
+          <view class="rule-num">3</view>
+          <text>请遵守活动场地规定，文明参与</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="action-left">
+      <view class="action-item" bindtap="onShare">
+        <view class="action-icon share-icon"></view>
+        <text>分享</text>
+      </view>
+      <view class="action-item" bindtap="onFavorite">
+        <view class="action-icon fav-icon {{isFavorited ? 'active' : ''}}"></view>
+        <text>{{isFavorited ? '已收藏' : '收藏'}}</text>
+      </view>
+    </view>
+    <button class="join-btn" loading="{{loading}}" bindtap="onJoin">{{joinButtonText}}</button>
+  </view>
+</view>
