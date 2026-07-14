@@ -4,6 +4,14 @@ page {
   color: #271C19;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+view, text, image, scroll-view, input, textarea {
+  box-sizing: border-box;
 }
 
 .container {

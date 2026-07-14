@@ -2,7 +2,7 @@ import { getToken, clearTokens } from './auth';
 
 function getBaseUrl() {
   const app = getApp();
-  return app && app.globalData.apiBaseUrl ? app.globalData.apiBaseUrl : 'http://localhost:3000/api';
+  return app && app.globalData.apiBaseUrl ? app.globalData.apiBaseUrl : 'http://192.168.31.46:3000/api';
 }
 
 export function request(options) {
@@ -41,22 +41,34 @@ export function post(url, data) {
 
 export function uploadFile(url, filePath, name = 'file') {
   return new Promise((resolve, reject) => {
+    const uploadUrl = `${getBaseUrl()}${url}`;
+    console.log('上传文件:', uploadUrl, filePath);
+    
     wx.uploadFile({
-      url: `${getBaseUrl()}${url}`,
+      url: uploadUrl,
       filePath,
       name,
       header: {
         ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}),
       },
       success: (res) => {
-        const data = JSON.parse(res.data);
-        if (res.statusCode >= 200 && res.statusCode < 300) {
+        console.log('上传响应:', res.statusCode, res.data);
+        let data;
+        try {
+          data = JSON.parse(res.data);
+        } catch (e) {
+          data = { message: res.data };
+        }
+        if (parseInt(res.statusCode) >= 200 && parseInt(res.statusCode) < 300) {
           resolve(data);
         } else {
           reject(new Error(data?.message || `上传失败 ${res.statusCode}`));
         }
       },
-      fail: reject,
+      fail: (err) => {
+        console.error('上传失败:', err);
+        reject(new Error(err.errMsg || '上传失败'));
+      },
     });
   });
 }

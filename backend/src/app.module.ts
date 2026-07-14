@@ -7,6 +7,7 @@ import { ActivitiesModule } from './activities/activities.module';
 import { AuthModule } from './auth/auth.module';
 import { CommonModule } from './common/common.module';
 import { OrdersModule } from './orders/orders.module';
+import { PaymentsModule } from './payments/payments.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { UploadsModule } from './uploads/uploads.module';
@@ -30,6 +31,7 @@ import { AppService } from './app.service';
     ActivitiesModule,
     WalletsModule,
     OrdersModule,
+    PaymentsModule,
     UploadsModule,
   ],
   controllers: [AppController],

@@ -3,112 +3,92 @@
   
   <view class="nav-bar">
     <view class="nav-back" bindtap="goBack"></view>
+    <text class="nav-title">活动详情</text>
     <view class="nav-placeholder"></view>
-    <view class="nav-share" bindtap="onShare"></view>
   </view>
 
   <scroll-view class="content-area" scroll-y>
-    <view class="cover-section">
-      <image src="{{activity.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=landscape_16_9'}}" mode="aspectFill" />
-      <view class="cover-overlay">
-        <view class="activity-tag">{{activity.type}}</view>
-        <view class="activity-price">
-          <text wx:if="{{activity.prepayAmount > 0}}" class="price-value">¥{{activity.prepayAmount}}</text>
-          <text wx:else class="price-free">免费</text>
-        </view>
-      </view>
-    </view>
-
-    <view class="info-card">
-      <text class="activity-title">{{activity.title}}</text>
-      
-      <view class="activity-meta">
-        <view class="meta-item">
-          <view class="meta-icon time-icon"></view>
-          <text>{{activity.formattedStartTime}}</text>
-        </view>
-        <view class="meta-item">
-          <view class="meta-icon location-icon"></view>
-          <text>{{activity.address}}</text>
-        </view>
-        <view class="meta-item">
-          <view class="meta-icon people-icon"></view>
-          <text>{{activity.currentPeople}}/{{activity.maxPeople}}人</text>
-        </view>
-      </view>
-
+    <view class="host-card">
+      <view class="host-avatar"></view>
       <view class="host-info">
-        <view class="host-avatar"></view>
-        <view class="host-content">
+        <view class="host-name-row">
           <text class="host-name">{{hostNickname}}</text>
-          <text class="host-level">Lv.{{hostLevel}}</text>
+          <view class="host-badge">优质发起者</view>
         </view>
-        <button class="host-btn" bindtap="goHostProfile">关注</button>
+        <text class="host-meta">{{activity.createdTime}} · {{activity.location}}</text>
       </view>
     </view>
 
-    <view class="section-card">
-      <view class="section-header">
-        <view class="section-icon desc-icon"></view>
-        <text class="section-title">活动详情</text>
+    <view class="images-card">
+      <scroll-view scroll-x class="images-scroll">
+        <view class="images-container">
+          <image wx:for="{{activity.images || []}}" wx:key="index" src="{{getFullUrl(item)}}" mode="aspectFill" class="image-item" />
+          <view wx:if="{{!activity.images || activity.images.length === 0}}" class="image-placeholder">
+            <image src="{{activity.cover ? getFullUrl(activity.cover) : 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=landscape_4_3'}}" mode="aspectFill" class="cover-image" />
+          </view>
+        </view>
+      </scroll-view>
+      <view class="images-footer">
+        <text class="images-count">共 {{activity.images && activity.images.length || 1}} 张图片</text>
+        <text class="images-view">查看全部 ›</text>
       </view>
-      <text class="description-text">{{activity.description || '暂无详细描述'}}</text>
     </view>
 
-    <view class="section-card">
-      <view class="section-header">
-        <view class="section-icon people-icon"></view>
-        <text class="section-title">参与成员</text>
+    <view class="content-card">
+      <text class="activity-title">{{activity.title}}</text>
+      <text class="activity-desc">{{activity.description || '暂无详细描述'}}</text>
+    </view>
+
+    <view class="info-grid">
+      <view class="info-item">
+        <text class="info-label">📅 时间</text>
+        <text class="info-value">{{activity.formattedStartTime}}</text>
       </view>
-      <view class="participants-list">
+      <view class="info-item">
+        <text class="info-label">📍 地点</text>
+        <text class="info-value">{{activity.address}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">👥 人数</text>
+        <text class="info-value">{{activity.currentPeople}}/{{activity.maxPeople}}人</text>
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{activity.progressPercent}}%"></view>
+        </view>
+      </view>
+      <view class="info-item">
+        <text class="info-label">💰 费用</text>
+        <text class="info-value">{{activity.priceText}}</text>
+      </view>
+    </view>
+
+    <view class="rules-card">
+      <text class="rules-title">活动规则</text>
+      <text class="rules-content">{{activity.rules || '1. 报名后活动开始前 2 小时可免费取消\n2. 迟到 15 分钟以上视为缺席，费用不退\n3. 请遵守场地规定，保持环境卫生\n4. 主理人对活动有最终解释权'}}</text>
+    </view>
+
+    <view class="participants-card">
+      <text class="participants-title">已报名 ({{activity.currentPeople}}人)</text>
+      <view class="participants-grid">
         <view wx:for="{{activity.participants || []}}" wx:key="id" class="participant-item">
-          <view class="participant-avatar" style="background-color: {{item.avatarColor}}"></view>
-          <text class="participant-name">{{item.nickname}}</text>
-          <text class="participant-time">{{item.joinedAt}}</text>
+          <view class="participant-avatar" style="background: {{item.avatarColor || 'linear-gradient(135deg, #FDA4AF, #E879A9)'}}"></view>
+          <text class="participant-name">{{item.nickname}}{{item.isHost ? '(发起)' : ''}}</text>
         </view>
-        <view wx:if="{{!activity.participants || activity.participants.length === 0}}" class="empty-participants">
-          <text>暂无参与者，快来加入吧</text>
+        <view wx:if="{{activity.currentPeople < activity.maxPeople}}" class="participant-item empty">
+          <view class="participant-avatar empty-avatar">
+            <text>+</text>
+          </view>
+          <text class="participant-name">还缺{{activity.maxPeople - activity.currentPeople}}人</text>
         </view>
       </view>
-    </view>
-
-    <view wx:if="{{activity.rules}}" class="section-card">
-      <view class="section-header">
-        <view class="section-icon rules-icon"></view>
-        <text class="section-title">活动规则</text>
-      </view>
-      <text class="section-content">{{activity.rules}}</text>
-    </view>
-
-    <view wx:if="{{activity.disclaimer}}" class="section-card">
-      <view class="section-header">
-        <view class="section-icon disclaimer-icon"></view>
-        <text class="section-title">免责声明</text>
-      </view>
-      <text class="section-content">{{activity.disclaimer}}</text>
-    </view>
-
-    <view wx:if="{{activity.notes}}" class="section-card">
-      <view class="section-header">
-        <view class="section-icon notes-icon"></view>
-        <text class="section-title">注意事项</text>
-      </view>
-      <text class="section-content">{{activity.notes}}</text>
     </view>
 
     <view class="bottom-space"></view>
   </scroll-view>
 
   <view class="bottom-bar">
-    <view class="action-left">
-      <view class="action-item" bindtap="onShare">
-        <view class="action-icon share-icon"></view>
-        <text>分享</text>
-      </view>
-      <view class="action-item" bindtap="onFavorite">
-        <view class="action-icon fav-icon {{isFavorited ? 'active' : ''}}"></view>
-        <text>{{isFavorited ? '已收藏' : '收藏'}}</text>
-      </view>
+    <view class="price-section">
+      <text class="price-value">¥{{activity.prepayAmount || 0}}</text>
+      <text class="price-unit">/人</text>
     </view>
     <button class="join-btn" loading="{{loading}}" bindtap="onJoin">{{joinButtonText}}</button>
   </view>

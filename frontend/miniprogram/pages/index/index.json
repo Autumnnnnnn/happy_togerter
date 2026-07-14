@@ -1,4 +1,4 @@
 {
-  "navigationBarTitleText": "附近组局",
-  "usingComponents": {}
+  "usingComponents": {},
+  "navigationStyle": "custom"
 }

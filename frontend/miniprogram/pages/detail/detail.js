@@ -29,22 +29,36 @@ Page({
         const participants = data.joins ? data.joins.map((j) => ({
           id: j.userId,
           nickname: j.user?.profile?.nickname || '用户',
-          avatarColor: `#${Math.floor(Math.random()*16777215).toString(16)}`,
+          avatarColor: `linear-gradient(135deg, #${Math.floor(Math.random()*16777215).toString(16)}, #${Math.floor(Math.random()*16777215).toString(16)})`,
+          isHost: j.userId === data.creatorId,
           joinedAt: j.createdAt,
         })) : [];
         
         const isJoined = participants.some((p) => p.id);
         const host = data.creator?.profile;
+        const images = data.images ? data.images.map(img => getFullUrl(img)) : [];
+        const currentPeople = data.joins ? data.joins.length : 0;
+        const maxPeople = data.maxPeople || 1;
+        const progressPercent = Math.round((currentPeople / maxPeople) * 100);
+        const priceText = data.prepayAmount > 0 ? '¥' + data.prepayAmount + '/人 (预付款)' : '免费';
+        
         this.setData({
           activity: {
             ...data,
             cover: data.cover ? getFullUrl(data.cover) : 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=landscape_16_9',
+            images,
             participants,
             host: host ? {
               nickname: host.nickname || '活动发起人',
               level: host.level || 1,
             } : null,
             formattedStartTime: this.formatTime(data.startTime),
+            createdTime: this.formatCreatedTime(data.createdAt),
+            location: data.location || '未知地点',
+            currentPeople,
+            maxPeople,
+            progressPercent,
+            priceText,
           },
           hostNickname: host?.nickname || '活动发起人',
           hostLevel: host?.level || 1,
@@ -63,7 +77,21 @@ Page({
   formatTime(dateStr) {
     if (!dateStr) return '';
     const date = new Date(dateStr);
-    return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${['周日', '周一', '周二', '周三', '周四', '周五', '周六'][date.getDay()]} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+  },
+
+  formatCreatedTime(dateStr) {
+    if (!dateStr) return '';
+    const now = new Date();
+    const created = new Date(dateStr);
+    const diff = now.getTime() - created.getTime();
+    const minutes = Math.floor(diff / 60000);
+    if (minutes < 1) return '刚刚';
+    if (minutes < 60) return `${minutes}分钟前`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `${hours}小时前`;
+    const days = Math.floor(hours / 24);
+    return `${days}天前`;
   },
 
   goHostProfile() {

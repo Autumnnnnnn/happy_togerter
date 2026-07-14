@@ -1,9 +1,10 @@
-import { Controller, Post, UploadedFile, UseGuards, UseInterceptors, InternalServerErrorException } from '@nestjs/common';
+import { Controller, Post, UploadedFile, UseGuards, UseInterceptors, BadRequestException, Logger } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
-import { extname, join } from 'path';
+import { join } from 'path';
 import { existsSync, mkdirSync } from 'fs';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard';
+import { UploadsService } from './uploads.service';
 
 const uploadsDir = join(__dirname, '..', '..', 'uploads');
 
@@ -13,6 +14,10 @@ if (!existsSync(uploadsDir)) {
 
 @Controller('uploads')
 export class UploadsController {
+  private readonly logger = new Logger(UploadsController.name);
+
+  constructor(private readonly uploadsService: UploadsService) {}
+
   @Post('image')
   @UseGuards(JwtAuthGuard)
   @UseInterceptors(
@@ -20,18 +25,28 @@ export class UploadsController {
       storage: diskStorage({
         destination: uploadsDir,
         filename: (req, file, callback) => {
+          const timestamp = Date.now();
           const randomName = Array(32)
             .fill(null)
             .map(() => Math.round(Math.random() * 16).toString(16))
             .join('');
-          callback(null, `${randomName}${extname(file.originalname)}`);
+          const ext = file.originalname.split('.').pop();
+          callback(null, `${timestamp}-${randomName}.${ext}`);
         },
       }),
       fileFilter: (req, file, callback) => {
-        const ext = extname(file.originalname).toLowerCase();
-        if (!['.jpg', '.jpeg', '.png', '.gif'].includes(ext)) {
-          return callback(new Error('只允许上传图片文件'), false);
+        const ext = file.originalname.split('.').pop()?.toLowerCase();
+        const allowedExts = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+        
+        if (!ext || !allowedExts.includes(ext)) {
+          return callback(new BadRequestException('只允许上传图片文件（jpg、jpeg、png、gif、webp）'), false);
         }
+        
+        const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+        if (!allowedMimeTypes.includes(file.mimetype)) {
+          return callback(new BadRequestException('文件类型不正确'), false);
+        }
+        
         callback(null, true);
       },
       limits: {
@@ -41,12 +56,24 @@ export class UploadsController {
   )
   async uploadImage(@UploadedFile() file: Express.Multer.File) {
     if (!file) {
-      throw new InternalServerErrorException('文件上传失败');
+      this.logger.error('文件上传失败：文件为空');
+      throw new BadRequestException('文件上传失败：文件为空');
     }
-    return {
-      success: true,
-      url: `/uploads/${file.filename}`,
-      filename: file.filename,
-    };
+
+    this.logger.log(`开始上传文件：${file.originalname}, 大小：${file.size} bytes`);
+
+    try {
+      const result = await this.uploadsService.uploadImage(file);
+      this.logger.log(`文件上传成功：${result.filename}, URL：${result.url}`);
+      
+      return {
+        success: true,
+        url: result.url,
+        filename: result.filename,
+      };
+    } catch (error) {
+      this.logger.error(`文件上传失败：${error.message}`, error.stack);
+      throw error;
+    }
   }
 }

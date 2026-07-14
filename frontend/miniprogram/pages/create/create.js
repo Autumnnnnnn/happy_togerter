@@ -3,22 +3,28 @@ import { post, uploadFile } from '../../utils/api';
 Page({
   data: {
     types: [
-      { id: 'food', name: '美食', color: '#EC4899' },
-      { id: 'sport', name: '运动', color: '#10B981' },
-      { id: 'game', name: '游戏', color: '#F97316' },
-      { id: 'travel', name: '旅行', color: '#06B6D4' },
-      { id: 'movie', name: '电影', color: '#3B82F6' },
-      { id: 'study', name: '学习', color: '#8B5CF6' },
+      { id: 'food', name: '美食', icon: '🍜', color: '#EC4899', borderColor: '#FCE7F3' },
+      { id: 'sport', name: '运动', icon: '🏃', color: '#16A34A', borderColor: '#DCFCE7' },
+      { id: 'game', name: '游戏', icon: '🎮', color: '#EA580C', borderColor: '#FFEDD5' },
+      { id: 'travel', name: '旅行', icon: '✈️', color: '#0891B2', borderColor: '#CFFAFE' },
+      { id: 'movie', name: '电影', icon: '🎬', color: '#2563EB', borderColor: '#DBEAFE' },
+      { id: 'study', name: '学习', icon: '📚', color: '#9333EA', borderColor: '#F3E8FF' },
     ],
     selectedType: 'food',
     title: '',
     address: '',
     date: '',
     time: '',
+    endDate: '',
+    endTime: '',
     maxPeople: '6',
     prepayAmount: '0',
     description: '',
-    cover: '',
+    images: [],
+    genderLimitEnabled: false,
+    maleCount: '3',
+    femaleCount: '3',
+    inviteCode: '',
     lat: null,
     lng: null,
     loading: false,
@@ -73,7 +79,34 @@ Page({
   },
 
   onMaxPeopleInput(e) {
-    this.setData({ maxPeople: e.detail.value });
+    let value = e.detail.value;
+    value = value.replace(/\D/g, '');
+    if (value && parseInt(value) > 100) {
+      value = '100';
+    }
+    this.setData({ maxPeople: value });
+  },
+
+  onMaleInput(e) {
+    let value = e.detail.value;
+    value = value.replace(/\D/g, '');
+    const maxPeople = parseInt(this.data.maxPeople) || 6;
+    const femaleCount = parseInt(this.data.femaleCount) || 0;
+    if (value && parseInt(value) > maxPeople - femaleCount) {
+      value = String(maxPeople - femaleCount);
+    }
+    this.setData({ maleCount: value });
+  },
+
+  onFemaleInput(e) {
+    let value = e.detail.value;
+    value = value.replace(/\D/g, '');
+    const maxPeople = parseInt(this.data.maxPeople) || 6;
+    const maleCount = parseInt(this.data.maleCount) || 0;
+    if (value && parseInt(value) > maxPeople - maleCount) {
+      value = String(maxPeople - maleCount);
+    }
+    this.setData({ femaleCount: value });
   },
 
   onPrepayInput(e) {
@@ -125,21 +158,86 @@ Page({
 
   chooseImage() {
     wx.chooseImage({
-      count: 1,
+      count: 9 - this.data.images.length,
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: (res) => {
-        this.setData({ cover: res.tempFilePaths[0] });
+        this.setData({ images: [...this.data.images, ...res.tempFilePaths] });
       },
     });
   },
 
-  removeImage() {
-    this.setData({ cover: '' });
+  removeImage(e) {
+    const index = e.currentTarget.dataset.index;
+    const images = [...this.data.images];
+    images.splice(index, 1);
+    this.setData({ images });
+  },
+
+  decreasePeople() {
+    const maxPeople = parseInt(this.data.maxPeople) || 6;
+    if (maxPeople > 1) {
+      this.setData({ maxPeople: String(maxPeople - 1) });
+    }
+  },
+
+  increasePeople() {
+    const maxPeople = parseInt(this.data.maxPeople) || 6;
+    if (maxPeople < 100) {
+      this.setData({ maxPeople: String(maxPeople + 1) });
+    }
+  },
+
+  toggleGenderLimit() {
+    this.setData({ genderLimitEnabled: !this.data.genderLimitEnabled });
+  },
+
+  decreaseMale() {
+    const count = parseInt(this.data.maleCount) || 0;
+    if (count > 0) {
+      this.setData({ maleCount: String(count - 1) });
+    }
+  },
+
+  increaseMale() {
+    const count = parseInt(this.data.maleCount) || 0;
+    const maxPeople = parseInt(this.data.maxPeople) || 6;
+    const femaleCount = parseInt(this.data.femaleCount) || 0;
+    if (count + femaleCount < maxPeople) {
+      this.setData({ maleCount: String(count + 1) });
+    }
+  },
+
+  decreaseFemale() {
+    const count = parseInt(this.data.femaleCount) || 0;
+    if (count > 0) {
+      this.setData({ femaleCount: String(count - 1) });
+    }
+  },
+
+  increaseFemale() {
+    const count = parseInt(this.data.femaleCount) || 0;
+    const maxPeople = parseInt(this.data.maxPeople) || 6;
+    const maleCount = parseInt(this.data.maleCount) || 0;
+    if (count + maleCount < maxPeople) {
+      this.setData({ femaleCount: String(count + 1) });
+    }
+  },
+
+  onEndDateChange(e) {
+    this.setData({ endDate: e.detail.value });
+  },
+
+  onEndTimeChange(e) {
+    this.setData({ endTime: e.detail.value });
+  },
+
+  onInviteCodeInput(e) {
+    this.setData({ inviteCode: e.detail.value });
   },
 
   async onSubmit() {
-    const { title, address, date, time, maxPeople, prepayAmount, description, lat, lng, selectedType, cancelOptions, cancelIndex, rules, disclaimer, notes, cover } = this.data;
+    const { title, address, date, time, maxPeople, prepayAmount, description, lat, lng, selectedType, cancelOptions, cancelIndex, rules, disclaimer, notes, images } = this.data;
     
     if (!title.trim()) {
       wx.showToast({ title: '请输入活动标题', icon: 'none' });
@@ -172,15 +270,28 @@ Page({
 
     this.setData({ loading: true });
 
-    let coverUrl = '';
-    if (cover && cover.startsWith('http://tmp')) {
-      try {
-        const uploadRes = await uploadFile('/uploads/image', cover);
-        coverUrl = uploadRes.url;
-      } catch (err) {
-        wx.showToast({ title: '图片上传失败', icon: 'none' });
-        this.setData({ loading: false });
-        return;
+    let imageUrls = [];
+    for (const image of images) {
+      if (image.startsWith('http://tmp') || image.startsWith('wxfile://')) {
+        try {
+          console.log('开始上传图片:', image);
+          const uploadRes = await uploadFile('/uploads/image', image);
+          console.log('图片上传成功:', uploadRes);
+          const url = uploadRes.url || '';
+          if (!url) {
+            wx.showToast({ title: '图片上传失败：返回URL为空', icon: 'none' });
+            this.setData({ loading: false });
+            return;
+          }
+          imageUrls.push(url);
+        } catch (err) {
+          console.error('图片上传失败:', err);
+          wx.showToast({ title: `图片上传失败: ${err.message}`, icon: 'none' });
+          this.setData({ loading: false });
+          return;
+        }
+      } else {
+        imageUrls.push(image);
       }
     }
 
@@ -199,7 +310,8 @@ Page({
       disclaimer: disclaimer.trim() || '',
       notes: notes.trim() || '',
       tags: [typeName],
-      cover: coverUrl,
+      cover: imageUrls[0] || '',
+      images: imageUrls,
     })
       .then(() => {
         wx.showToast({ title: '发布成功', icon: 'success' });

@@ -49,9 +49,25 @@ export class OrdersService {
     };
   }
 
-  async findByUser(userId: string) {
+  async findByUser(userId: string, status?: string) {
+    const where: Prisma.OrderWhereInput = { userId };
+
+    if (status) {
+      const statusMap: Record<string, OrderStatus> = {
+        pending: OrderStatus.PENDING,
+        confirmed: OrderStatus.PAID,
+        cancelled: OrderStatus.CANCELLED,
+        refunded: OrderStatus.REFUNDED,
+        completed: OrderStatus.PAID,
+      };
+      const orderStatus = statusMap[status];
+      if (orderStatus) {
+        where.status = orderStatus;
+      }
+    }
+
     return this.prisma.order.findMany({
-      where: { userId },
+      where,
       include: { activity: true, payments: true },
       orderBy: { createdAt: 'desc' },
     });
@@ -97,6 +113,21 @@ export class OrdersService {
         '活动预付款入账',
       );
       return tx.order.findUnique({ where: { id: order.id }, include: { payments: true } });
+    });
+  }
+
+  async cancel(orderId: string) {
+    const order = await this.prisma.order.findUnique({
+      where: { id: orderId },
+      include: { payments: true },
+    });
+    if (!order) throw new NotFoundException('订单不存在');
+    if (order.status !== OrderStatus.PENDING) throw new BadRequestException('订单状态不允许取消');
+
+    return this.prisma.order.update({
+      where: { id: orderId },
+      data: { status: OrderStatus.CANCELLED },
+      include: { payments: true },
     });
   }
 

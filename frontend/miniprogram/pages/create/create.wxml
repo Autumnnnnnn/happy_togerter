@@ -7,123 +7,160 @@
     <view class="nav-placeholder"></view>
   </view>
 
-  <scroll-view class="content-area" scroll-y>
-    <view class="section-card">
-      <view class="section-header">
-        <view class="section-icon type-icon"></view>
-        <text class="section-title">活动类型</text>
-      </view>
-      <view class="type-grid">
-        <view wx:for="{{types}}" wx:key="id" 
-          class="type-item {{selectedType === item.id ? 'active' : ''}}"
-          bindtap="selectType" data-id="{{item.id}}">
-          <view class="type-circle" style="background-color: {{item.color}}"></view>
-          <text>{{item.name}}</text>
-        </view>
-      </view>
-    </view>
-
-    <view class="section-card">
-      <view class="section-header">
-        <view class="section-icon info-icon"></view>
-        <text class="section-title">活动信息</text>
-      </view>
-      
+  <scroll-view class="content-area" scroll-y enhanced>
+    <view class="form-card">
       <view class="form-group">
-        <view class="form-item">
-          <view class="form-label">活动标题</view>
-          <input class="form-input" placeholder="例如：周六晚上火锅局" value="{{title}}" bindinput="onTitleInput" />
-        </view>
-        
-        <view class="form-item">
-          <view class="form-label">活动地点</view>
-          <view class="location-picker">
-            <input class="form-input location-input" placeholder="输入地址或点击右侧选择位置" value="{{address}}" bindinput="onAddressInput" />
-            <view class="location-arrow" bindtap="pickLocation"></view>
+        <view class="form-label">活动标题</view>
+        <input class="form-input" placeholder="给你的开心活动取个名字" value="{{title}}" bindinput="onTitleInput" />
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">活动分类</view>
+        <view class="type-pills">
+          <view wx:for="{{types}}" wx:key="id" 
+            class="type-pill {{selectedType === item.id ? 'active' : ''}}"
+            bindtap="selectType" data-id="{{item.id}}">
+            <text>{{item.icon}} {{item.name}}</text>
           </view>
         </view>
-        
-        <view class="form-row">
-          <view class="form-item half">
-            <view class="form-label">开始时间</view>
-            <picker mode="date" value="{{date}}" bindchange="onDateChange">
-              <view class="form-input picker-input">{{date || '选择日期'}}</view>
-            </picker>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">活动图片</view>
+        <scroll-view scroll-x class="image-scroll">
+          <view class="image-list">
+            <view wx:for="{{images}}" wx:key="index" class="image-item" data-index="{{index}}">
+              <image src="{{item}}" mode="aspectFill" />
+              <view class="image-remove" bindtap="removeImage" data-index="{{index}}">✕</view>
+            </view>
+            <view wx:if="{{images.length < 9}}" class="image-add" bindtap="chooseImage">
+              <view class="add-icon"></view>
+              <text>添加</text>
+            </view>
           </view>
-          <view class="form-item half">
-            <view class="form-label">开始时刻</view>
-            <picker mode="time" value="{{time}}" bindchange="onTimeChange">
-              <view class="form-input picker-input">{{time || '选择时间'}}</view>
-            </picker>
+        </scroll-view>
+        <text class="form-tip">最多上传 9 张图片，支持 JPG、PNG 格式</text>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">活动描述</view>
+        <textarea class="form-textarea" placeholder="详细描述活动内容、注意事项等" value="{{description}}" bindinput="onDescriptionInput"></textarea>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">活动时间</view>
+        <view class="form-row-time">
+          <picker mode="date" value="{{date}}" bindchange="onDateChange">
+            <view class="form-input time-field">
+              <text class="input-icon">📅</text>
+              <text class="input-text">{{date || '选择日期'}}</text>
+            </view>
+          </picker>
+          <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+            <view class="form-input time-field">
+              <text class="input-icon">🕐</text>
+              <text class="input-text">{{time || '选择时间'}}</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">结束时间</view>
+        <view class="form-row-time">
+          <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+            <view class="form-input time-field">
+              <text class="input-icon">📅</text>
+              <text class="input-text">{{endDate || date || '选择日期'}}</text>
+            </view>
+          </picker>
+          <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+            <view class="form-input time-field">
+              <text class="input-icon">🕐</text>
+              <text class="input-text">{{endTime || '选择时间'}}</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">活动地点</view>
+        <view class="location-input-wrap">
+          <text class="location-icon">📍</text>
+          <input class="form-input location-input" placeholder="选择或输入地点" value="{{address}}" bindinput="onAddressInput" />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">人数限制（总人数）</view>
+        <view class="people-control">
+          <view class="control-btn" bindtap="decreasePeople">-</view>
+          <input class="control-input" type="number" value="{{maxPeople}}" bindinput="onMaxPeopleInput" />
+          <view class="control-btn" bindtap="increasePeople">+</view>
+          <text class="control-unit">人</text>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label-row">
+          <text class="form-label">性别人数限制</text>
+          <view class="switch-wrap">
+            <text class="switch-label">{{genderLimitEnabled ? '开启' : '不限'}}</text>
+            <view class="switch {{genderLimitEnabled ? 'on' : ''}}" bindtap="toggleGenderLimit"></view>
           </view>
         </view>
-        
-        <view class="form-row">
-          <view class="form-item half">
-            <view class="form-label">人数上限</view>
-            <input class="form-input" type="number" placeholder="例如：6" value="{{maxPeople}}" bindinput="onMaxPeopleInput" />
+        <view wx:if="{{genderLimitEnabled}}" class="gender-row">
+          <view class="gender-item">
+            <text class="gender-label">男</text>
+            <view class="gender-control">
+              <view class="control-btn-sm" bindtap="decreaseMale">-</view>
+              <input class="control-input-sm" type="number" value="{{maleCount}}" bindinput="onMaleInput" />
+              <view class="control-btn-sm" bindtap="increaseMale">+</view>
+            </view>
           </view>
-          <view class="form-item half">
-            <view class="form-label">预付款</view>
-            <view class="price-input-wrap">
-              <text class="price-symbol">¥</text>
-              <input class="form-input price-input" type="digit" placeholder="0" value="{{prepayAmount}}" bindinput="onPrepayInput" />
+          <view class="gender-item">
+            <text class="gender-label">女</text>
+            <view class="gender-control">
+              <view class="control-btn-sm" bindtap="decreaseFemale">-</view>
+              <input class="control-input-sm" type="number" value="{{femaleCount}}" bindinput="onFemaleInput" />
+              <view class="control-btn-sm" bindtap="increaseFemale">+</view>
             </view>
           </view>
         </view>
-        
-        <view class="form-item">
-          <view class="form-label">活动描述</view>
-          <textarea class="form-textarea" placeholder="描述一下活动内容..." value="{{description}}" bindinput="onDescriptionInput" />
-        </view>
+        <text class="form-tip">开启后男女限制之和不超过总人数，关闭则不限性别</text>
+      </view>
 
-        <view class="form-item">
-          <view class="form-label">可取消时间</view>
-          <view class="cancel-picker">
-            <picker mode="selector" range="{{cancelOptions}}" range-key="label" value="{{cancelIndex}}" bindchange="onCancelChange">
-              <view class="form-input picker-input">{{cancelOptions[cancelIndex].label}}</view>
-            </picker>
-          </view>
-        </view>
-
-        <view class="form-item">
-          <view class="form-label">活动规则</view>
-          <textarea class="form-textarea" placeholder="请输入活动规则，例如：准时到场、文明参与等..." value="{{rules}}" bindinput="onRulesInput" />
-        </view>
-
-        <view class="form-item">
-          <view class="form-label">免责声明</view>
-          <textarea class="form-textarea" placeholder="请输入免责声明..." value="{{disclaimer}}" bindinput="onDisclaimerInput" />
-        </view>
-
-        <view class="form-item">
-          <view class="form-label">注意事项</view>
-          <textarea class="form-textarea" placeholder="请输入注意事项..." value="{{notes}}" bindinput="onNotesInput" />
+      <view class="form-group">
+        <view class="form-label">每人费用</view>
+        <view class="price-input-wrap">
+          <text class="price-symbol">¥</text>
+          <input class="form-input price-input" type="digit" placeholder="0表示免费" value="{{prepayAmount}}" bindinput="onPrepayInput" />
         </view>
       </view>
-    </view>
 
-    <view class="section-card">
-      <view class="section-header">
-        <view class="section-icon image-icon"></view>
-        <text class="section-title">活动图片</text>
+      <view class="form-group">
+        <view class="form-label">邀请码（选填）</view>
+        <input class="form-input" placeholder="设置邀请码可限制参与" value="{{inviteCode}}" bindinput="onInviteCodeInput" />
       </view>
-      <view class="image-upload">
-        <view class="upload-btn" bindtap="chooseImage">
-          <view class="upload-icon"></view>
-          <text>上传图片</text>
-        </view>
-        <view wx:if="{{cover}}" class="upload-preview">
-          <image src="{{cover}}" mode="aspectFill" />
-          <view class="remove-btn" bindtap="removeImage"></view>
-        </view>
+
+      <view class="form-group">
+        <view class="form-label">活动规则（选填）</view>
+        <textarea class="form-textarea" placeholder="请填写活动规则，如着装要求、活动流程等" value="{{rules}}" bindinput="onRulesInput"></textarea>
       </view>
+
+      <view class="form-group">
+        <view class="form-label">免责声明（选填）</view>
+        <textarea class="form-textarea" placeholder="请填写免责声明，如活动风险提示、责任界定等" value="{{disclaimer}}" bindinput="onDisclaimerInput"></textarea>
+      </view>
+
+      <view class="form-group">
+        <view class="form-label">注意事项（选填）</view>
+        <textarea class="form-textarea" placeholder="请填写活动注意事项，如交通指引、携带物品等" value="{{notes}}" bindinput="onNotesInput"></textarea>
+      </view>
+
+      <view class="submit-btn" bindtap="onSubmit">发布组局</view>
     </view>
 
     <view class="bottom-space"></view>
   </scroll-view>
-
-  <view class="bottom-bar">
-    <button class="submit-btn" loading="{{loading}}" bindtap="onSubmit">发布活动</button>
-  </view>
 </view>

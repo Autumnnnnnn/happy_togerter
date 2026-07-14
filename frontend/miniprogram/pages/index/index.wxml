@@ -1,89 +1,76 @@
 <view class="page-container">
   <view class="status-bar"></view>
   
-  <view class="header">
-    <view class="location-bar" bindtap="pickLocation">
-      <view class="location-icon"></view>
-      <text class="location-text">{{locationText}}</text>
-      <view class="location-arrow"></view>
-    </view>
-    
-    <view class="search-bar" bindtap="onSearch">
-      <view class="search-icon"></view>
-      <text class="search-placeholder">搜索活动或搭子</text>
-      <view class="search-filter" bindtap="showFilter">
-        <view class="filter-icon"></view>
-      </view>
-    </view>
+  <view class="nav-bar">
+    <view class="nav-placeholder"></view>
+    <text class="nav-title">附近活动</text>
+    <view class="nav-placeholder"></view>
   </view>
 
-  <view class="category-scroll hide-scrollbar">
-    <scroll-view scroll-x class="category-list">
-      <view wx:for="{{categories}}" wx:key="id" 
-        class="category-item {{currentCategory === item.id ? 'active' : ''}}"
-        bindtap="selectCategory" data-id="{{item.id}}">
-        <view class="category-icon" style="background-color: {{item.color}}"></view>
-        <text>{{item.name}}</text>
+  <view class="content-area">
+    <view class="search-bar" bindtap="onSearch">
+      <view class="search-icon"></view>
+      <text class="search-placeholder">搜索活动、地点、搭子类型</text>
+    </view>
+
+    <scroll-view scroll-x class="category-scroll" enhanced show-scrollbar="false">
+      <view class="category-list">
+        <view wx:for="{{categories}}" wx:key="id" 
+          class="category-item {{currentCategory === item.id ? 'active' : ''}}"
+          bindtap="selectCategory" data-id="{{item.id}}">
+          <text>{{item.icon}} {{item.name}}</text>
+        </view>
       </view>
+    </scroll-view>
+
+    <scroll-view class="activities-scroll" scroll-y bindscrolltolower="onLoadMore" enhanced>
+      <view wx:if="{{loading}}" class="loading-area">
+        <view class="loading-spinner"></view>
+        <text>加载中...</text>
+      </view>
+
+      <view wx:for="{{activities}}" wx:key="id" class="activity-card" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="card-image">
+          <image src="{{item.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=landscape_16_9'}}" mode="aspectFill" />
+        </view>
+        <view class="card-content">
+          <view class="card-header">
+            <view class="host-info">
+              <view class="host-avatar"></view>
+              <view class="host-detail">
+                <text class="host-name">{{item.hostNickname}}</text>
+                <text class="host-meta">{{item.createdTime}} · {{item.location}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-desc">{{item.description}}</text>
+          <view class="card-meta">
+            <text class="meta-info">📍{{item.shortAddress}} · {{item.shortTime}} · {{item.prepayAmount > 0 ? '预付款 ¥' + item.prepayAmount : '免费'}}</text>
+            <text class="meta-stats">💬 {{item.commentCount || 0}} · 👁 {{item.viewCount || 0}}</text>
+          </view>
+          <view class="card-footer">
+            <view class="people-avatars">
+              <view wx:for="{{item.participants || []}}" wx:key="id" class="avatar-item" style="background: {{item.avatarColor}}"></view>
+              <view wx:if="{{item.participants && item.participants.length > 3}}" class="avatar-more">+{{item.participants.length - 3}}</view>
+            </view>
+            <view class="join-btn">我要加入</view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!loading && activities.length === 0}}" class="empty-area">
+        <view class="empty-icon"></view>
+        <text class="empty-title">附近暂无活动</text>
+        <text class="empty-desc">快来发布一个，找到志同道合的搭子</text>
+        <view class="empty-btn" bindtap="goCreate">发布活动</view>
+      </view>
+
+      <view class="bottom-space"></view>
     </scroll-view>
   </view>
 
-  <scroll-view class="content-area" scroll-y bindscrolltolower="onLoadMore">
-    <view class="section-header">
-      <text class="section-title">附近活动</text>
-      <text class="section-more">查看全部</text>
-    </view>
-
-    <view wx:if="{{loading}}" class="loading-area">
-      <view class="loading-spinner"></view>
-      <text>加载中...</text>
-    </view>
-
-    <view wx:for="{{activities}}" wx:key="id" class="activity-card" bindtap="goDetail" data-id="{{item.id}}">
-      <view class="card-image">
-        <image src="{{item.cover || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=social%20activity%20meeting%20colorful%20illustration&image_size=square'}}" mode="aspectFill" />
-        <view class="card-tag">{{item.type}}</view>
-      </view>
-      <view class="card-content">
-        <text class="card-title">{{item.title}}</text>
-        <view class="card-info">
-          <view class="info-item">
-            <view class="info-icon time-icon"></view>
-            <text>{{item.startTime}}</text>
-          </view>
-          <view class="info-item">
-            <view class="info-icon location-icon"></view>
-            <text class="truncate">{{item.address}}</text>
-          </view>
-        </view>
-        <view class="card-footer">
-          <view class="people-info">
-            <view class="people-avatars">
-              <view wx:for="{{item.participants || []}}" wx:key="id" class="avatar-item" style="background-color: {{item.avatarColor}}"></view>
-              <view wx:if="{{item.participants && item.participants.length > 3}}" class="avatar-more">+{{item.participants.length - 3}}</view>
-            </view>
-            <text>{{item.currentPeople}}/{{item.maxPeople}}人</text>
-          </view>
-          <view class="card-price">
-            <text wx:if="{{item.prepayAmount > 0}}" class="price-value">¥{{item.prepayAmount}}</text>
-            <text wx:else class="price-free">免费</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view wx:if="{{!loading && activities.length === 0}}" class="empty-area">
-      <view class="empty-icon"></view>
-      <text class="empty-title">附近暂无活动</text>
-      <text class="empty-desc">快来发布一个，找到志同道合的搭子</text>
-      <button class="empty-btn" bindtap="goCreate">发布活动</button>
-    </view>
-
-    <view class="bottom-space"></view>
-  </scroll-view>
-
   <view class="fab-button" bindtap="goCreate">
-    <view class="fab-icon"></view>
-    <text>发布</text>
+    <text>+</text>
   </view>
 </view>

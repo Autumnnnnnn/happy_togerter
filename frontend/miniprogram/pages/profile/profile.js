@@ -8,6 +8,7 @@ Page({
     stats: {
       createdCount: 0,
       joinedCount: 0,
+      mateCount: 0,
     },
   },
 

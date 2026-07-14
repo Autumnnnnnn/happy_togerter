@@ -1,33 +1,52 @@
 .page-container {
   min-height: 100vh;
-  background: #FFF1F2;
+  background: #F5F0F2;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
 }
 
 .status-bar {
   height: 44px;
 }
 
-.header-section {
-  position: relative;
-  padding-bottom: 60rpx;
+.nav-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  background: linear-gradient(to bottom, #FFF1F2, #FFE4E6);
+  border-bottom: 1rpx solid #F3E8F0;
 }
 
-.header-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 320rpx;
-  background: linear-gradient(135deg, #9D174D, #E879A9);
-  border-radius: 0 0 40rpx 40rpx;
+.nav-back {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #271C19;
+}
+
+.nav-placeholder {
+  width: 48rpx;
+}
+
+.content-area {
+  flex: 1;
+}
+
+.header-section {
+  padding: 20rpx 40rpx 28rpx;
+  background: linear-gradient(to bottom, #FFF1F2, #FFE4E6);
 }
 
 .user-card {
-  position: relative;
   display: flex;
   align-items: center;
-  padding: 40rpx 32rpx;
-  padding-top: 60rpx;
 }
 
 .user-avatar {
@@ -35,86 +54,101 @@
   height: 120rpx;
   border-radius: 50%;
   background: linear-gradient(135deg, #FDA4AF, #E879A9);
-  border: 4rpx solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+  position: relative;
   margin-right: 24rpx;
+}
+
+.avatar-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32rpx;
+  height: 32rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16rpx;
+  color: #9D174D;
 }
 
 .user-info {
   flex: 1;
 }
 
+.user-name-row {
+  display: flex;
+  align-items: center;
+}
+
 .user-name {
   font-size: 36rpx;
   font-weight: 700;
-  color: #fff;
-  display: block;
-  margin-bottom: 8rpx;
+  color: #271C19;
+  margin-right: 8rpx;
 }
 
-.user-id {
-  font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.8);
+.verified-icon {
+  width: 32rpx;
+  height: 32rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7'/%3E%3Cpath d='M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
-.user-level {
-  background: rgba(255, 255, 255, 0.2);
+.user-desc {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-top: 8rpx;
+}
+
+.level-tag {
+  display: inline-block;
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 4rpx 16rpx;
+  border-radius: 9999rpx;
+  background: linear-gradient(135deg, #E879A9, #9D174D);
   color: #fff;
-  font-size: 24rpx;
-  font-weight: 600;
-  padding: 8rpx 20rpx;
-  border-radius: 20rpx;
+  margin-top: 16rpx;
 }
 
 .stats-row {
   display: flex;
-  align-items: center;
   justify-content: space-around;
-  margin: 0 24rpx;
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 32rpx 0;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  margin-top: 32rpx;
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  flex: 1;
 }
 
 .stat-value {
   font-size: 36rpx;
   font-weight: 700;
   color: #9D174D;
-  margin-bottom: 8rpx;
 }
 
 .stat-label {
-  font-size: 24rpx;
-  color: #6B7280;
-}
-
-.stat-divider {
-  width: 1rpx;
-  height: 60rpx;
-  background: #F3E8F0;
-}
-
-.content-area {
-  padding: 24rpx;
-  padding-bottom: 40rpx;
-}
-
-.menu-section {
-  display: flex;
-  flex-direction: column;
-  gap: 24rpx;
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-top: 8rpx;
 }
 
 .menu-card {
+  margin: -20rpx 40rpx 0;
   background: #fff;
-  border-radius: 20rpx;
+  border-radius: 32rpx;
+  border: 1rpx solid #FFE4E6;
   overflow: hidden;
 }
 
@@ -122,7 +156,7 @@
   display: flex;
   align-items: center;
   padding: 28rpx 32rpx;
-  border-bottom: 1rpx solid #F3E8F0;
+  border-bottom: 1rpx solid #F9F0F4;
 }
 
 .menu-item:last-child {
@@ -130,57 +164,15 @@
 }
 
 .menu-icon {
-  width: 44rpx;
-  height: 44rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: #FFF1F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
   margin-right: 24rpx;
-}
-
-.activities-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.joined-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.orders-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3Cpolyline points='10 9 9 9 8 9'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.wallet-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 4 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 20 16v-2'/%3E%3Cpath d='m7.5 4.27 9 5.15'/%3E%3Cpolyline points='3.29 7 12 12 20.71 7'/%3E%3Cline x1='12' y1='22.72' x2='12' y2='12'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.fav-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.history-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.settings-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-
-.help-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%239D174D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
 }
 
 .menu-text {
@@ -189,26 +181,40 @@
   color: #271C19;
 }
 
+.menu-value {
+  font-size: 26rpx;
+  color: #9D174D;
+  font-weight: 700;
+  margin-right: 8rpx;
+}
+
+.menu-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #EF4444;
+  margin-right: 8rpx;
+}
+
 .menu-arrow {
-  width: 24rpx;
-  height: 24rpx;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='9 18 15 12 9 6'/%3E%3C/svg%3E");
+  width: 32rpx;
+  height: 32rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
 }
 
-.logout-card {
-  margin-top: 32rpx;
+.logout-area {
+  margin: 40rpx 32rpx;
   padding: 24rpx;
+  text-align: center;
 }
 
-.logout-btn {
-  width: 100%;
-  height: 88rpx;
-  background: #fff;
-  color: #9D174D;
+.logout-text {
   font-size: 28rpx;
-  font-weight: 500;
-  border-radius: 9999rpx;
-  border: 1rpx solid #F3E8F0;
+  color: #9CA3AF;
+}
+
+.bottom-space {
+  height: 120rpx;
 }
